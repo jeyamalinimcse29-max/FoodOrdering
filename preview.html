@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>KK Food Stalls</title>
+
+<style>
+
+/* BODY */
+
+body{
+font-family:Arial;
+margin:0;
+background:#fff3e0;
+color:black;
+}
+
+/* HEADER */
+
+header{
+background:#ff8800;
+padding:20px;
+text-align:center;
+font-size:32px;
+font-weight:bold;
+}
+
+/* NAV */
+
+nav{
+background:#ffa726;
+text-align:center;
+}
+
+nav a{
+padding:15px;
+display:inline-block;
+text-decoration:none;
+color:black;
+font-weight:bold;
+}
+
+nav a:hover{
+background:#ff8800;
+}
+
+/* SECTION */
+
+section{
+padding:40px;
+text-align:center;
+}
+
+/* GRID */
+
+.grid{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+/* CARD */
+
+.card{
+background:white;
+width:230px;
+margin:12px;
+padding:12px;
+border-radius:10px;
+box-shadow:2px 2px 5px gray;
+}
+
+.card img{
+width:100%;
+height:150px;
+border-radius:10px;
+object-fit:cover;
+}
+
+/* BUTTON */
+
+button{
+padding:8px 15px;
+background:#ff8800;
+border:none;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+background:#ffa726;
+}
+
+/* CART */
+
+#cart{
+position:fixed;
+right:20px;
+top:20px;
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:2px 2px 5px gray;
+}
+
+/* OFFER */
+
+.offer{
+border:2px dashed orange;
+background:#ffe0b2;
+}
+
+/* INPUT */
+
+input,select,textarea{
+padding:10px;
+margin:10px;
+width:250px;
+}
+
+/* CONFIRM PAGE */
+
+#confirmPage{
+display:none;
+background:#fff8e1;
+border:2px solid orange;
+margin:20px;
+padding:20px;
+border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+background:#ff8800;
+padding:15px;
+text-align:center;
+}
+
+</style>
+
+<script>
+
+/* CART */
+
+let total=0;
+let count=0;
+
+function add(name,price){
+
+count++;
+total+=price;
+
+document.getElementById("count").innerHTML=count;
+document.getElementById("total").innerHTML=total;
+
+}
+
+/* RATING */
+
+function rate(){
+
+let n=document.getElementById("rname").value;
+let r=document.getElementById("stars").value;
+
+if(n==""){
+alert("Enter Name");
+return;
+}
+
+document.getElementById("showrate")
+.innerHTML=n+" rated "+r+" ⭐";
+
+}
+
+/* ORDER CONFIRM */
+
+function confirmOrder(){
+
+let cname=document.getElementById("cname").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+
+if(cname=="" || phone=="" || address==""){
+
+alert("Please fill all details");
+
+}
+else{
+
+document.getElementById("confirmPage").style.display="block";
+
+document.getElementById("details").innerHTML=
+
+"Receiver Name: "+cname+"<br>"+
+"Phone Number: "+phone+"<br>"+
+"Address: "+address+"<br>"+
+"Total Amount: ₹"+total;
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+KK Food Stalls 🍛
+</header>
+
+<nav>
+
+<a href="#offers">Offers</a>
+<a href="#branches">Branches</a>
+<a href="#menu">Menu</a>
+<a href="#rating">Rating</a>
+<a href="#order">Order</a>
+
+</nav>
+
+<!-- CART -->
+
+<div id="cart">
+
+<b>Cart 🛒</b>
+
+<br>
+
+Items:
+<span id="count">0</span>
+
+<br>
+
+Total ₹
+<span id="total">0</span>
+
+</div>
+
+<!-- OFFERS -->
+
+<section id="offers">
+
+<h2>Today's Offers 🎁</h2>
+
+<div class="grid">
+
+<div class="card offer"><h3>Idli Vada Combo ₹49</h3></div>
+<div class="card offer"><h3>Dosa Pongal Combo ₹79</h3></div>
+<div class="card offer"><h3>Poori Combo ₹69</h3></div>
+<div class="card offer"><h3>Mini Meals ₹99</h3></div>
+<div class="card offer"><h3>Full Meals ₹129</h3></div>
+<div class="card offer"><h3>Rice Combo ₹109</h3></div>
+<div class="card offer"><h3>Parotta Combo ₹89</h3></div>
+<div class="card offer"><h3>Family Meals ₹249</h3></div>
+<div class="card offer"><h3>Kids Special ₹59</h3></div>
+<div class="card offer"><h3>Weekend Offer ₹149</h3></div>
+
+</div>
+
+</section>
+
+<!-- BRANCHES -->
+
+<section id="branches">
+
+<h2>Our Branch Locations 📍</h2>
+
+<div class="grid">
+
+<div class="card">Chennai — Anna Nagar</div>
+<div class="card">Madurai — KK Nagar</div>
+<div class="card">Trichy — Central Bus Stand</div>
+<div class="card">Salem — Five Roads</div>
+<div class="card">Coimbatore — Gandhipuram</div>
+
+</div>
+
+<br>
+
+<iframe
+src="https://www.google.com/maps?q=Tamil%20Nadu&output=embed"
+width="80%"
+height="300">
+</iframe>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<h2>Traditional Tamil Menu 🍛</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="idl.webp" alt="Idli">
+<h3>Idli</h3>
+<p>₹30</p>
+<button onclick="add('Idli',30)">Add</button>
+</div>
+
+<div class="card">
+<img src="dos.jpeg" alt="Dosa">
+<h3>Dosa</h3>
+<p>₹50</p>
+<button onclick="add('Dosa',50)">Add</button>
+</div>
+
+<div class="card">
+<img src="mas.avif" alt="Masala Dosa">
+<h3>Masala Dosa</h3>
+<p>₹70</p>
+<button onclick="add('Masala Dosa',70)">Add</button>
+</div>
+
+<div class="card">
+<img src="pon.jpeg" alt="Pongal">
+<h3>Pongal</h3>
+<p>₹60</p>
+<button onclick="add('Pongal',60)">Add</button>
+</div>
+
+<div class="card">
+<img src="vad.jpg" alt="Vada">
+<h3>Vada</h3>
+<p>₹25</p>
+<button onclick="add('Vada',25)">Add</button>
+</div>
+
+<div class="card">
+<img src="poor.jpeg" alt="Poori">
+<h3>Poori</h3>
+<p>₹40</p>
+<button onclick="add('Poori',40)">Add</button>
+</div>
+
+<div class="card">
+<img src="mel.jpg" alt="Meals">
+<h3>Meals</h3>
+<p>₹120</p>
+<button onclick="add('Meals',120)">Add</button>
+</div>
+
+<div class="card">
+<img src="lem.webp" alt="Lemon Rice">
+<h3>Lemon Rice</h3>
+<p>₹85</p>
+<button onclick="add('Lemon Rice',85)">Add</button>
+</div>
+
+<div class="card">
+<img src="curd.jpg" alt="Curd Rice">
+<h3>Curd Rice</h3>
+<p>₹80</p>
+<button onclick="add('Curd Rice',80)">Add</button>
+</div>
+
+<div class="card">
+<img src="veg.jpg" alt="Veg Biryani">
+<h3>Veg Biryani</h3>
+<p>₹130</p>
+<button onclick="add('Veg Biryani',130)">Add</button>
+</div>
+
+<div class="card">
+<img src="par.jpeg" alt="Parotta">
+<h3>Parotta</h3>
+<p>₹50</p>
+<button onclick="add('Parotta',50)">Add</button>
+</div>
+
+<div class="card">
+<img src="kot.webp" alt="Kothu Parotta">
+<h3>Kothu Parotta</h3>
+<p>₹90</p>
+<button onclick="add('Kothu Parotta',90)">Add</button>
+</div>
+
+<div class="card">
+<img src="chap.webp" alt="Chapathi">
+<h3>Chapathi</h3>
+<p>₹40</p>
+<button onclick="add('Chapathi',40)">Add</button>
+</div>
+
+<div class="card">
+<img src="pan.jpeg" alt="Paniyaram">
+<h3>Kuzhi Paniyaram</h3>
+<p>₹60</p>
+<button onclick="add('Paniyaram',60)">Add</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- RATING -->
+
+<section id="rating">
+
+<h2>Customer Rating ⭐</h2>
+
+<input id="rname" placeholder="Enter Name">
+
+<br>
+
+<select id="stars">
+
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+
+</select>
+
+<br>
+
+<button onclick="rate()">Submit Rating</button>
+
+<p id="showrate"></p>
+
+</section>
+
+<!-- ORDER -->
+
+<section id="order">
+
+<h2>Delivery Details 🧾</h2>
+
+<input id="cname" placeholder="Receiver Name">
+
+<br>
+
+<input id="phone" placeholder="Phone Number">
+
+<br>
+
+<textarea
+id="address"
+placeholder="Enter Delivery Address">
+</textarea>
+
+<br>
+
+<button onclick="confirmOrder()">
+
+Confirm Order
+
+</button>
+
+</section>
+
+<!-- CONFIRM PAGE -->
+
+<section id="confirmPage">
+
+<h2>🎉 Order Confirmed Successfully!</h2>
+
+<p id="details"></p>
+
+<h3>
+Thank you for ordering from  
+<b>KK Food Stalls 🍛</b>
+</h3>
+
+</section>
+
+<footer>
+
+KK Food Stalls © 2026
+
+</footer>
+
+</body>
+</html>
